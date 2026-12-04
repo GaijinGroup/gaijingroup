@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Semantic Themes — Group (Papel e Tinta) vs Garage (Rua e Motor)
+   Garante regras de contraste WCAG 2.2 AA (Page 04 & 09)
+   ========================================================================== */
+
+[data-theme='group'] {
+  background-color: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  --bg-page: var(--paper);
+  --bg-surface: var(--white);
+  --bg-surface-subtle: var(--paper-alt);
+  --bg-inverse: var(--ink);
+  --bg-accent: var(--brand-red);
+  --bg-accent-hover: var(--deep-red);
+
+  --text-primary: var(--ink);
+  --text-secondary: #43403C; /* contraste > 9:1 sobre #F5F1E8 */
+  --text-muted: #5C5852;     /* contraste > 6.2:1 sobre #F5F1E8 (AA/AAA seguro) */
+  --text-on-accent: var(--white);
+  --text-on-gold: var(--ink);
+  --text-on-inverse: var(--paper);
+  --text-accent: var(--brand-red); /* #AA0000 sobre #F5F1E8 tem contraste ~6.8:1 (AA+) */
+
+  --border-color: rgba(20, 20, 20, 0.16);
+  --border-strong-color: var(--ink);
+  --focus-ring: var(--brand-red);
+
+  --font-display: var(--font-group-display);
+}
+
+[data-theme='garage'] {
+  --bg-page: #0B0B0B;
+  --bg-surface: #141414;
+  --bg-surface-subtle: #1D1C1B;
+  --bg-inverse: var(--paper);
+  --bg-accent: var(--brand-red);
+  --bg-accent-hover: var(--deep-red);
+
+  --text-primary: var(--white);
+  --text-secondary: #DFDAD0; /* papel suave sobre escuro > 13:1 */
+  --text-muted: #B0AAA0;     /* contraste > 7.8:1 sobre #141414 */
+  --text-on-accent: var(--white);
+  --text-on-gold: var(--ink);
+  --text-on-inverse: var(--ink);
+  /* Regra Page 04: evitar vermelho #AA0000 como texto pequeno sobre preto.
+     Para texto pequeno de destaque sobre escuro, usar Gold (#FEB500, contraste > 11:1)
+     ou Papel (#F5F1E8). Vermelho permanece em blocos sólidos, bordas e gráficos. */
+  --text-accent: var(--accent-gold);
+
+  --border-color: rgba(245, 241, 232, 0.16);
+  --border-strong-color: var(--paper);
+  --focus-ring: var(--accent-gold);
+
+  --font-display: var(--font-garage-display);
+}

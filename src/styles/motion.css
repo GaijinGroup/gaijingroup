@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Motion Design — Tipografia cinética, máscaras de tinta e microinterações
+   Prioriza transform/opacity, nunca bloqueia navegação e respeita reduced-motion
+   ========================================================================== */
+
+/* 1. Kinetic Headline Reveal */
+@keyframes kineticRise {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kinetic-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.kinetic-line > span {
+  display: inline-block;
+  animation: kineticRise var(--duration-slow) var(--ease-ink) both;
+  animation-delay: var(--line-delay, 0ms);
+}
+
+/* 2. Ink Brush / Wipe Reveal */
+@keyframes inkWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.ink-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-slow) var(--ease-ink),
+    transform var(--duration-slow) var(--ease-ink);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.ink-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ink-mask-reveal {
+  clip-path: inset(0 0 14% 0);
+  opacity: 0;
+  transform: translateY(20px) scale(1.015);
+  transition:
+    clip-path var(--duration-ink) var(--ease-ink),
+    opacity var(--duration-slow) var(--ease-ink),
+    transform var(--duration-ink) var(--ease-ink);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.ink-mask-reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 3. Ink Divider Draw */
+.ink-rule {
+  height: 1px;
+  background-color: var(--border-color);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--duration-ink) var(--ease-ink);
+}
+
+.ink-rule.is-visible {
+  transform: scaleX(1);
+}
+
+/* 4. Subtle Seal / Stamp Entrance */
+@keyframes sealStamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.12) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.seal-stamp {
+  animation: sealStamp 640ms var(--ease-snap) 240ms both;
+}
+
+/* 5. Garage Horizontal Marquee Strip (subtle editorial JDM speed tape) */
+@keyframes jdmTicker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.jdm-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: jdmTicker 32s linear infinite;
+}
+
+.jdm-ticker:hover .jdm-ticker-track {
+  animation-play-state: paused;
+}
+
+/* 6. Drawer & Modal Transitions */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Respect prefers-reduced-motion strictly (Page 05 & 09) */
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-line > span,
+  .seal-stamp,
+  .jdm-ticker-track {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .ink-reveal,
+  .ink-mask-reveal,
+  .ink-rule {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Explicit static mode class if user toggles motion preference */
+[data-reduced-motion='true'] .kinetic-line > span,
+[data-reduced-motion='true'] .seal-stamp,
+[data-reduced-motion='true'] .jdm-ticker-track {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+[data-reduced-motion='true'] .ink-reveal,
+[data-reduced-motion='true'] .ink-mask-reveal,
+[data-reduced-motion='true'] .ink-rule {
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
